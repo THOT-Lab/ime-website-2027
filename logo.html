@@ -1159,6 +1159,57 @@ body[data-morph="1"] .crow b{font-size:15.5px}
 .drawer[data-tone=dark] .btn-ink{background:#e6fbff;color:#0a3a55}
 .drawer[data-tone=dark] .btn-ghost{border-color:rgba(255,255,255,.2);color:#e8f4f8}
 
+/* ===== reprise 21 ===== */
+/* cercles d'accueil : illustrations en couleur à la place des photos tournantes */
+.orbit-link .orb-illu{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:-1;stroke:none!important;animation:none!important;transform:none!important;transition:transform .6s var(--ease)!important}
+.orbit-link:hover .orb-illu{transform:scale(1.06)!important}
+.orbit-link span{text-shadow:0 1px 3px #000c,0 0 14px #03182bcc}
+.orbit-link .orb-photos,.orbit-link .orb-shade{display:none!important}
+/* indication de défilement bien visible */
+.scroll-cue{flex-direction:row!important;gap:12px!important;bottom:34px!important;padding:12px 20px 12px 24px;border-radius:999px;background:#0b3451c4;border:1px solid #bdf3ff70;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:700 13px/1 var(--sans)!important;letter-spacing:.12em!important;color:#fff!important;box-shadow:0 10px 30px -12px #000c;animation:cueglow 2.4s ease-in-out infinite;pointer-events:none}
+.scroll-cue i{width:11px!important;height:11px!important;background:none!important;overflow:visible!important;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg);margin-top:-5px;animation:cuebounce 1.6s ease-in-out infinite}
+.scroll-cue i::after{display:none!important}
+@keyframes cuebounce{0%,100%{translate:0 -2px}50%{translate:0 5px}}
+@keyframes cueglow{0%,100%{box-shadow:0 10px 30px -12px #000c,0 0 0 0 #8fd9df00}50%{box-shadow:0 10px 30px -12px #000c,0 0 26px 2px #8fd9df66}}
+@media(max-width:700px){.scroll-cue{display:flex!important;bottom:22px!important;font-size:11px!important;padding:10px 16px 10px 18px}}
+/* bandeau de raccourcis à gauche (accueil) */
+.side-rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:44;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border-radius:22px;background:#06223acc;border:1px solid #a2daeb40;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -18px #000;transition:opacity .4s,box-shadow .3s}
+.side-rail a{display:flex;align-items:center;gap:0;height:30px;padding:0 6px;border-radius:999px;color:#d8f3fa;font:700 12px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;text-decoration:none;transition:background .25s,color .25s,box-shadow .25s}
+.side-rail a i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;border:1.6px solid #9fdcea;transition:all .25s}
+.side-rail a span{max-width:0;overflow:hidden;opacity:0;transition:max-width .35s var(--ease),opacity .25s,margin .35s}
+.side-rail:hover a span,.side-rail:focus-within a span{max-width:150px;opacity:1;margin-left:10px;margin-right:6px}
+.side-rail a:hover,.side-rail a:focus-visible{background:#1b5a7d99;color:#fff;box-shadow:0 0 18px #56d3e655;outline:none}
+.side-rail a.on i{background:var(--terra-2,#e07a4f);border-color:var(--terra-2,#e07a4f);box-shadow:0 0 10px #e07a4fa0}
+.side-rail a.on{color:#fff}
+.side-rail hr{width:60%;margin:6px auto;border:0;border-top:1px solid #a2daeb40}
+.side-rail a.ext i{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.side-rail:hover{box-shadow:0 0 0 1px #d1fcff55,0 0 26px 2px #8fd9df33,0 14px 34px -18px #000}
+body[data-morph="1"] .side-rail,html.flying .side-rail,html.fade-out .side-rail{opacity:0;pointer-events:none}
+@media(max-width:900px){.side-rail{display:none}}
+/* chronologie de l'histoire : plus grande et lisible */
+.history-page .timeline-rail{right:26px;gap:6px;padding:14px 12px;border-radius:20px;background:#06223ab8;border:1px solid #a2daeb40;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.history-page .timeline-rail button{font:700 15px/1 var(--sans);letter-spacing:.04em;color:#cfeaf2;gap:12px;padding:6px 8px;border-radius:999px;transition:color .25s,font-size .25s,background .25s}
+.history-page .timeline-rail button i{width:11px;height:11px;border:2px solid #9fdcea}
+.history-page .timeline-rail button:hover{background:#1b5a7d99;color:#fff}
+.history-page .timeline-rail button.on{font-size:21px;color:#fff;background:#0b3451}
+.history-page .timeline-rail button.on i{transform:scale(1.25)}
+/* forums méditerranéens : repères conservés sur la carte */
+.marker.past{opacity:.85}
+.marker.past .dot{width:10px;height:10px;box-shadow:0 0 0 4px rgba(224,122,79,.2),0 0 16px 3px rgba(224,122,79,.4)}
+.marker.past .dot::after{display:none}
+.marker.past .lbl{font-size:10px;left:16px;opacity:.9}
+.marker .lbl small{font:600 .9em/1 var(--sans);letter-spacing:.08em;margin-left:8px;opacity:.75}
+/* statuts : téléchargement */
+.statuts-dl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.statuts-dl .btn{display:inline-flex;align-items:center;gap:10px}
+.statuts-dl .btn svg{width:18px;height:18px}
+.statuts-dl small{color:var(--muted);font-size:14px}
+.statuts-dl .btn:hover{transform:none!important;box-shadow:0 0 0 1px #2bb3c0,0 0 24px #2bb3c066}
+.history-page .timeline-rail{width:112px}
+.history-page .timeline-rail button{width:100%}
+.history-page .timeline-rail button.on{font-size:19px}
+@media(min-width:901px){.history-page .chapter .wrap{padding-right:170px}}
+
 </style>
 
 <meta name="description" content="La nouvelle identité visuelle de l'Institut méditerranéen de l'eau.">
