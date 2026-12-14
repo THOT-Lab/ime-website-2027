@@ -1318,6 +1318,8 @@ body[data-page="organisation"] .gov-grid,body[data-page="organisation"] .bureau,
 body[data-page="organisation"] .h2+.lead,body[data-page="organisation"] .lead.rv{margin-top:12px!important}
 @media(max-width:900px){body[data-page="organisation"] .cst-intro{grid-template-columns:1fr;gap:10px}}
 .news-track{scroll-padding-left:var(--gutter)}
+.footer-minimal nav{align-items:center}.footer-minimal .credit{color:#8fb0c0;padding-left:22px;border-left:1px solid #a2daeb33}.footer-minimal .credit b{font-weight:700;color:#d3eaf3;letter-spacing:.02em}
+@media(max-width:700px){.footer-minimal nav{flex-wrap:wrap}.footer-minimal .credit{padding-left:16px}}
 
 </style>
 <script>document.documentElement.classList.add("arrive");addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.remove("arrive"),60))</script>
@@ -1695,7 +1697,7 @@ window.IME_LOGO_OPTIONS=[{"n": 1, "src": "data:image/svg+xml;base64,PHN2ZyB4bWxu
   /* ---------- footer ---------- */
   const footer = document.createElement("footer");
   footer.className = "site-footer";
-  footer.innerHTML = `<div class="footer-minimal"><span>© 2026 Institut méditerranéen de l'eau</span><nav><a href="mailto:info@ime-eau.org">Contact : info@ime-eau.org</a></nav></div>`;
+  footer.innerHTML = `<div class="footer-minimal"><span>© 2026 Institut méditerranéen de l'eau</span><nav><a href="mailto:info@ime-eau.org">Contact : info@ime-eau.org</a><span class="credit">Site développé par <b>THOT Lab</b></span></nav></div>`;
   if (!document.body.dataset.nofooter) document.body.appendChild(footer);
 
   /* ---------- drawer ---------- */
