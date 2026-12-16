@@ -1738,6 +1738,25 @@ body.map-v3 #map .far .land{stroke:rgba(205,242,250,.2)!important;stroke-width:.
 .map-panel.v3p .v3 .empty p{color:#eefbff}
 .map-panel.v3p .v3 .adh{background:#eafaff;color:#06395a}
 .map-panel.v3p .v3 .plogo{background:#fff;border-radius:6px;padding:2px 4px}
+/* p37 */
+/* p37 — aperçu du réseau : titre centré, carte qui se soulève au survol ; carte : points lumineux, frontières estompées, bouton retour */
+#reseau .network-hint{display:none!important}
+#reseau .network-surface{cursor:default}
+#reseau .wrap>div:first-child{align-self:center;text-align:center;margin-top:10vh}
+.net-hover{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
+.net-hover.on{opacity:1}
+.net-hover.on path{pointer-events:all;cursor:pointer}
+.net-hover g{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.net-hover path{fill:#46d0dc;fill-opacity:0;stroke:#eafdff;stroke-opacity:0;stroke-width:1;transition:fill-opacity .45s,stroke-opacity .45s}
+.net-hover.lift g{transform:translateY(-7px);filter:drop-shadow(0 12px 14px rgba(0,10,25,.55)) drop-shadow(0 0 16px rgba(86,211,230,.45))}
+.net-hover.lift path{fill-opacity:.2;stroke-opacity:.55}
+body.map-v3 #map .land:not(.cl){stroke:none!important}
+body.map-v3 #map .far{display:none}
+body.map-v3 #map .stubs path{fill:none;stroke:rgba(205,242,250,.55);stroke-width:.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+body.map-v3 #map .st .halo{fill:var(--c);opacity:.28;filter:blur(2.5px);transform-box:fill-box;transform-origin:center;animation:v3halo 3.6s ease-in-out infinite var(--d)}
+body.map-v3 #map .st .dot{fill:color-mix(in srgb,var(--c) 55%,#fff);filter:drop-shadow(0 0 3px var(--c))}
+.planet{bottom:auto;transition:opacity .3s}
+.net-explore-layer .hud-row .back.return-home,.net-explore-layer .map-hud .back.return-home{width:auto;height:auto;font-size:13px;gap:12px;padding:12px 20px;border-radius:999px;border:1px solid #a2daeb55;background:#0b3451d9;color:#e7faff;font-weight:700;box-shadow:0 8px 24px #0002;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
 </style>
 
@@ -1828,7 +1847,6 @@ body.map-v3 #map .far .land{stroke:rgba(205,242,250,.2)!important;stroke-width:.
     <!-- Le satellite devient progressivement la carte du réseau, puis retrouve sa texture. -->
     <div class="panel net-panel" id="reseau" data-cam="37,14.8,1.5,0,0,0,0">
       <a class="network-surface" href="carte.html#membres" aria-label="Entrer dans la carte du réseau méditerranéen"></a>
-      <span class="network-hint" aria-hidden="true">Cliquez sur la carte pour explorer le réseau</span>
       <div class="wrap">
         <div><h2 class="h2 rv">La force de l'IME, son réseau</h2></div>
         
@@ -1911,7 +1929,7 @@ body.map-v3 #map .far .land{stroke:rgba(205,242,250,.2)!important;stroke-width:.
   <div class="map-tip" role="tooltip" aria-hidden="true"></div>
 
   <section class="map-hud" aria-label="Explorer le réseau">
-    <a class="back" href="#reseau" aria-label="Retour à l'accueil"><span data-icon="left"></span> Accueil</a>
+    <a class="back return-home" href="#reseau">← Retourner à l’accueil</a>
     <h2 class="sr-only"><span data-title>Nos membres</span></h2>
 
     <div class="mode" role="tablist" aria-label="Afficher">
@@ -3133,6 +3151,8 @@ window.IME_EXTRA_COUNTRIES = {
 /* Maillage (reprise 32) : nœuds en mer, à plus de 30 km des côtes, reliés par des fils courts qui ne traversent pas les terres. */
 window.IME_MESH = [[31.72, 17.38], [31.43, 18.72], [31.87, 26.45], [31.63, 27.46], [31.48, 28.85], [32.92, 15.94], [32.94, 17.08], [32.92, 18.29], [32.62, 19.41], [32.99, 24.37], [32.98, 25.94], [32.99, 26.82], [32.62, 27.99], [32.61, 29.22], [32.82, 30.89], [32.93, 31.89], [32.84, 33.33], [32.55, 34.5], [33.85, 11.53], [33.81, 12.74], [34.0, 13.6], [33.72, 14.9], [33.71, 16.32], [33.72, 17.47], [33.66, 19.02], [33.77, 19.99], [33.88, 21.51], [33.8, 22.77], [33.84, 23.79], [33.85, 24.73], [33.81, 26.08], [33.59, 27.7], [33.68, 28.75], [33.95, 30.05], [33.75, 31.28], [33.87, 32.69], [33.64, 33.81], [33.71, 34.89], [34.75, 12.03], [35.0, 12.94], [35.11, 14.68], [34.78, 15.92], [34.87, 16.89], [35.16, 18.35], [34.75, 19.36], [34.93, 20.55], [34.77, 21.79], [35.03, 22.86], [34.68, 25.55], [34.98, 26.91], [34.7, 28.44], [35.06, 29.68], [34.72, 30.51], [34.69, 32.07], [34.88, 34.65], [35.08, 35.51], [35.82, -4.73], [36.04, -3.61], [35.79, -2.75], [36.09, -1.27], [35.91, 12.4], [36.13, 13.64], [35.92, 15.98], [35.88, 17.23], [36.12, 18.8], [35.84, 20.0], [36.22, 21.03], [36.0, 23.97], [35.95, 25.02], [36.09, 26.56], [36.1, 28.85], [35.78, 31.05], [35.79, 35.22], [36.96, -1.57], [37.32, -0.57], [36.95, 0.93], [36.98, 1.81], [37.32, 16.69], [37.19, 18.24], [36.85, 19.6], [37.28, 20.73], [37.95, -0.12], [38.27, 1.09], [38.28, 2.81], [38.16, 3.7], [38.15, 5.13], [38.29, 6.34], [38.23, 7.27], [37.98, 8.62], [38.28, 9.9], [38.19, 10.98], [38.14, 17.29], [38.36, 18.59], [38.01, 25.29], [39.44, 0.52], [39.17, 4.36], [39.13, 5.38], [39.04, 7.1], [39.25, 10.46], [39.18, 12.17], [39.43, 13.34], [39.31, 14.65], [39.36, 18.12], [39.37, 19.49], [39.48, 25.51], [40.26, 1.17], [40.1, 2.39], [40.55, 3.55], [40.32, 5.1], [40.5, 6.1], [40.21, 7.37], [40.55, 10.23], [40.51, 10.98], [40.09, 12.65], [40.56, 18.62], [41.36, 3.0], [41.48, 4.66], [41.26, 5.37], [41.32, 6.85], [41.49, 7.97], [41.4, 10.47], [41.63, 11.79], [41.26, 18.1], [42.68, 3.49], [42.44, 5.21], [42.61, 5.99], [42.25, 7.26], [42.23, 16.42], [43.43, 8.0], [43.39, 9.63], [43.71, 14.49], [44.6, 12.71]];
 window.IME_MESH_EDGES = [[0, 1], [0, 5], [0, 6], [0, 7], [1, 7], [1, 8], [2, 3], [2, 10], [2, 11], [2, 12], [3, 4], [3, 12], [4, 12], [4, 13], [5, 6], [5, 21], [5, 22], [6, 7], [6, 22], [6, 23], [7, 8], [7, 23], [7, 24], [8, 24], [8, 25], [9, 10], [9, 27], [9, 28], [9, 29], [9, 30], [10, 11], [10, 30], [11, 12], [11, 30], [11, 31], [12, 13], [12, 31], [12, 32], [13, 14], [13, 32], [13, 33], [14, 15], [14, 33], [14, 34], [15, 16], [15, 34], [15, 35], [16, 17], [16, 35], [16, 36], [16, 37], [17, 37], [18, 19], [18, 38], [19, 20], [19, 21], [19, 38], [19, 39], [20, 21], [20, 39], [20, 40], [21, 22], [21, 40], [21, 41], [22, 23], [22, 41], [22, 42], [23, 24], [23, 42], [23, 43], [23, 44], [24, 25], [24, 44], [25, 26], [25, 44], [25, 45], [26, 27], [26, 45], [26, 46], [27, 28], [27, 46], [27, 47], [28, 29], [28, 47], [28, 48], [29, 30], [29, 48], [30, 31], [30, 48], [30, 49], [31, 32], [31, 49], [31, 50], [32, 33], [32, 50], [32, 51], [33, 34], [33, 51], [33, 52], [34, 35], [34, 52], [34, 53], [35, 36], [35, 53], [35, 54], [36, 37], [36, 54], [37, 54], [37, 55], [38, 39], [38, 60], [39, 40], [39, 60], [39, 61], [40, 41], [40, 61], [40, 62], [41, 42], [41, 62], [42, 43], [42, 62], [42, 63], [43, 44], [43, 63], [43, 64], [43, 65], [44, 45], [44, 65], [45, 46], [45, 65], [45, 66], [46, 47], [46, 66], [47, 66], [47, 67], [48, 49], [49, 50], [49, 69], [49, 70], [50, 51], [50, 70], [51, 52], [51, 70], [51, 71], [52, 53], [52, 71], [53, 71], [54, 55], [54, 72], [55, 72], [56, 57], [56, 58], [57, 58], [57, 73], [58, 59], [58, 73], [59, 73], [59, 74], [59, 75], [60, 61], [62, 63], [62, 77], [63, 64], [63, 77], [63, 78], [64, 65], [64, 78], [64, 79], [65, 66], [65, 79], [66, 79], [66, 80], [67, 68], [68, 69], [70, 71], [73, 74], [73, 81], [74, 75], [74, 81], [75, 76], [75, 81], [75, 82], [76, 82], [76, 83], [76, 84], [77, 78], [77, 91], [78, 79], [78, 91], [78, 92], [79, 80], [79, 92], [80, 92], [81, 82], [81, 94], [82, 83], [82, 94], [83, 84], [83, 95], [84, 85], [84, 95], [85, 86], [85, 87], [85, 95], [85, 96], [86, 87], [86, 96], [86, 97], [87, 88], [87, 97], [88, 89], [88, 97], [88, 98], [89, 90], [89, 98], [90, 98], [90, 99], [91, 92], [91, 102], [92, 102], [92, 103], [93, 104], [94, 105], [94, 106], [95, 96], [95, 108], [96, 97], [96, 108], [96, 109], [97, 109], [97, 110], [98, 99], [98, 111], [98, 112], [99, 100], [99, 112], [99, 113], [100, 101], [100, 113], [101, 113], [102, 103], [103, 114], [105, 106], [105, 115], [106, 107], [106, 115], [107, 108], [107, 115], [107, 116], [108, 109], [108, 116], [108, 117], [109, 110], [109, 117], [109, 118], [110, 118], [110, 119], [111, 112], [111, 120], [112, 113], [112, 120], [112, 121], [113, 121], [114, 122], [115, 116], [116, 117], [116, 123], [116, 124], [117, 118], [117, 124], [117, 125], [118, 119], [118, 125], [118, 126], [119, 126], [120, 121], [122, 127], [123, 124], [123, 125], [124, 125], [125, 126], [125, 128], [126, 128], [127, 130], [128, 129], [130, 131]];
+/* Frontières hors réseau (reprise 37) : départs des frontières entre deux pays hors réseau, depuis un pays du réseau, sur ~0,9°. */
+window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.295,48.686],[22.389,48.873],[22.539,49.073],[22.559,49.069]],[[22.872,47.967],[22.877,47.947],[23.055,48.007],[23.139,48.087],[23.408,47.99],[23.669,47.992],[23.698,47.987]],[[7.584,47.581],[7.616,47.593],[7.927,47.564],[8.198,47.607],[8.454,47.596],[8.476,47.602]],[[10.443,46.848],[10.455,46.899],[10.415,46.964],[10.349,46.985],[10.133,46.852],[9.878,46.938],[9.845,47.007],[9.744,47.023]],[[17.167,48.004],[17.147,48.006],[17.086,48.04],[16.865,48.387],[16.863,48.441],[16.943,48.551],[16.965,48.617]],[[20.222,46.113],[20.359,45.975],[20.581,45.869],[20.709,45.735],[20.775,45.75],[20.789,45.544]],[[20.343,42.849],[20.344,42.828],[20.469,42.858],[20.475,42.953],[20.624,43.034],[20.658,43.1],[20.623,43.199],[20.801,43.261],[20.844,43.173],[20.862,43.166]],[[39.129,32.113],[39.145,32.125],[40.015,31.993]],[[20.559,41.862],[20.725,41.874],[20.778,42.071],[21.06,42.171],[21.142,42.175],[21.274,42.107]],[[22.898,41.351],[22.93,41.356],[22.951,41.606],[23.004,41.74],[22.944,41.775],[22.796,42.026],[22.691,42.065]],[[6.099,50.119],[6.138,49.974],[6.256,49.872],[6.487,49.798],[6.485,49.708],[6.378,49.6],[6.353,49.493]],[[6.325,49.458],[6.344,49.453],[6.378,49.6],[6.485,49.708],[6.487,49.798],[6.256,49.872],[6.138,49.974],[6.115,50.059]],[[44.744,37.145],[44.798,37.064],[44.881,36.799],[45.019,36.698],[45.053,36.472],[45.112,36.409],[45.151,36.404]],[[44.764,39.677],[44.817,39.65],[45.141,39.254],[45.336,39.139],[45.411,39.07]],[[43.441,41.127],[43.442,41.126],[43.793,41.131],[44.227,41.213],[44.332,41.204]],[[44.782,39.687],[44.768,39.704],[45.032,39.765],[45.125,39.696],[45.173,39.571],[45.253,39.595],[45.457,39.494],[45.501,39.507]]];
 
 </script>
 <script>
@@ -3206,8 +3226,8 @@ window.IME_MESH_EDGES = [[0, 1], [0, 5], [0, 6], [0, 7], [1, 7], [1, 8], [2, 3],
   /* villes : couleur du type d'acteur le plus représenté */
   const cities = {};
   people.forEach(p => { const c = CITY[p.ville]; if (c && c[0] && p.pays !== "États-Unis") { const o = cities[p.ville] = cities[p.ville] || { c, n: 0, fr: p.pays, k: {} }; o.n++; o.k[p.cat] = (o.k[p.cat] || 0) + 1; } });
-  /* une petite étoile vue de face : un cœur et un croisillon, aux couleurs du type d'acteur */
-  const STAR = '<circle class="glow" r="4.2"/><path class="ray" d="M-6.5 0H6.5M0 -6.5V6.5"/><path class="ray d" d="M-2.9 -2.9L2.9 2.9M-2.9 2.9L2.9 -2.9"/><circle class="core" r="1.7"/>';
+  /* un point lumineux vu de face, avec une surbrillance aux couleurs du type d'acteur */
+  const STAR = '<circle class="halo" r="7.5"/><circle class="dot" r="2.4"/>';
   function drawCities() {
     gCity.innerHTML = Object.values(cities).map((o, i) => {
       const q = P(o.c[1], o.c[0]); if (!q) return "";
@@ -3371,41 +3391,52 @@ window.IME_MESH_EDGES = [[0, 1], [0, 5], [0, 6], [0, 7], [1, 7], [1, 8], [2, 3],
     const q = P(lon, lat); if (!q) return null;
     return G ? q : [(q[0] - vb.x) / vb.w * rc.width, (q[1] - vb.y) / vb.h * rc.height];
   };
-  /* frontières des pays hors réseau : de petits traits qui se perdent vite dans le vide */
-  let maskPaths = [];
+  /* frontières des pays hors réseau (reprise 37) : seules celles qui partent d'un pays du réseau sont dessinées,
+     sur quelques millimètres, et s'estompent aussitôt */
+  const gStub = document.createElementNS(NS, "g"); gStub.setAttribute("class", "stubs"); gLand.parentNode.insertBefore(gStub, gLand.nextSibling);
+  const STUBS = window.IME_BORDER_STUBS || [];
   function farBorders() {
-    if (!G) return;
-    let defs = svg.querySelector("defs"); if (!defs) { defs = document.createElementNS(NS, "defs"); svg.insertBefore(defs, svg.firstChild); }
-    const m = document.createElementNS(NS, "mask"); m.id = "fbMask"; m.setAttribute("maskUnits", "userSpaceOnUse");
-    ["x", "y"].forEach(k => m.setAttribute(k, "-4000")); ["width", "height"].forEach(k => m.setAttribute(k, "12000"));
-    m.innerHTML = `<filter id="fbBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><g filter="url(#fbBlur)"></g>`;
-    defs.appendChild(m);
-    const g = m.querySelector("g");
-    maskPaths = Object.values(paths).map(el => { const q = document.createElementNS(NS, "path"); q.setAttribute("fill", "#fff"); q.setAttribute("stroke", "#fff"); q.setAttribute("stroke-width", "26"); q._src = el; g.appendChild(q); return q; });
-    syncMask();
-    const far = document.createElementNS(NS, "g"); far.setAttribute("class", "far"); far.setAttribute("mask", "url(#fbMask)");
-    gLand.querySelectorAll("path.land:not(.cl)").forEach(el => far.appendChild(el));
-    gLand.insertBefore(far, gLand.firstChild);
+    let s = "";
+    STUBS.forEach(st => {
+      const q = st.map(([lo, la]) => P(lo, la)); if (q.some(p => !p)) return;
+      let tot = 0; const L = [0]; for (let i = 1; i < q.length; i++) { tot += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); L.push(tot); }
+      const K = 6;   /* six tronçons, de plus en plus transparents */
+      for (let k = 0; k < K; k++) {
+        const a = tot * k / K, b = tot * (k + 1) / K; let d = "";
+        for (let i = 1; i < q.length; i++) {
+          if (L[i] < a || L[i - 1] > b) continue;
+          const f0 = Math.max(0, (a - L[i - 1]) / (L[i] - L[i - 1] || 1)), f1 = Math.min(1, (b - L[i - 1]) / (L[i] - L[i - 1] || 1));
+          const x0 = q[i - 1][0] + (q[i][0] - q[i - 1][0]) * f0, y0 = q[i - 1][1] + (q[i][1] - q[i - 1][1]) * f0;
+          const x1 = q[i - 1][0] + (q[i][0] - q[i - 1][0]) * f1, y1 = q[i - 1][1] + (q[i][1] - q[i - 1][1]) * f1;
+          d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        }
+        if (d) s += `<path d="${d}" style="opacity:${(.9 * Math.pow(1 - k / K, 1.6)).toFixed(2)}"/>`;
+      }
+    });
+    gStub.innerHTML = s;
   }
-  function syncMask() { maskPaths.forEach(q => q.setAttribute("d", q._src.getAttribute("d") || "")); }
 
   function plexus() {
     const cv = document.createElement("canvas"); cv.className = "plexus"; cv.setAttribute("aria-hidden", "true");
     svg.parentNode.insertBefore(cv, svg.nextSibling);
     const ctx = cv.getContext("2d");
     const rnd = (a, b) => a + Math.random() * (b - a);
-    const N = (window.IME_MESH || []).map(([la, lo]) => ({ la, lo, sea: 1 }));
-    Object.values(cities).forEach(o => N.push({ la: o.c[0], lo: o.c[1], sea: 0 }));
-    N.forEach(n => { n.ax = n.sea ? rnd(.25, .6) : .08; n.ay = n.sea ? rnd(.2, .5) : .06; n.wx = rnd(.12, .3); n.wy = rnd(.1, .26); n.px = rnd(0, 7); n.py = rnd(0, 7); });
     const km = (a, b) => { const x = (b.lo - a.lo) * Math.cos((a.la + b.la) / 2 * D), y = b.la - a.la; return Math.sqrt(x * x + y * y) * 111; };
+    /* un maillage large : peu de nœuds, bien espacés sur toute la mer, plus quelques villes du réseau */
+    const N = [];
+    const pool = (window.IME_MESH || []).map(([la, lo]) => ({ la, lo, sea: 1 })).sort(() => Math.random() - .5);
+    pool.forEach(n => { if (N.every(m => km(m, n) > 290)) N.push(n); });
+    Object.values(cities).map(o => ({ la: o.c[0], lo: o.c[1], sea: 0 })).sort(() => Math.random() - .5).forEach(n => { if (N.every(m => km(m, n) > 240)) N.push(n); });
+    N.forEach(n => { n.ax = n.sea ? rnd(.6, 1.1) : .1; n.ay = n.sea ? rnd(.45, .9) : .08; n.wx = rnd(.22, .5); n.wy = rnd(.18, .45); n.px = rnd(0, 7); n.py = rnd(0, 7); });
     const PAIRS = [];
     for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
-      if (!N[i].sea && !N[j].sea) continue;
-      const d = km(N[i], N[j]), max = N[i].sea && N[j].sea ? 300 : 230;
-      if (d < max) PAIRS.push({ a: N[i], b: N[j], max, w: rnd(.14, .42), p: rnd(0, 7) });
+      const d = km(N[i], N[j]), max = N[i].sea && N[j].sea ? 640 : 520;
+      if (d < max) PAIRS.push({ a: N[i], b: N[j], max, w: rnd(.35, .8), p: rnd(0, 7) });
     }
-    const WEST = N.filter(n => n.sea && n.lo < 16);
-    let sparks = [], threads = [], last = 0, nextThread = 1.5, W = 0, H = 0, dpr = 1;
+    /* la planète des partenaires internationaux est un nœud comme les autres : les brins vont et viennent */
+    const PL = { pl: 1 };
+    N.filter(n => n.lo < 4 && n.la < 40).sort((a, b) => a.lo - b.lo).slice(0, 6).forEach(n => PAIRS.push({ a: PL, b: n, max: 1e9, pl: 1, w: rnd(.3, .6), p: rnd(0, 7) }));
+    let sparks = [], last = 0, W = 0, H = 0, dpr = 1;
     const size = () => { const r = svg.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
     size(); addEventListener("resize", size);
     const visible = () => !document.hidden && (!G || document.documentElement.classList.contains("net-open"));
@@ -3416,65 +3447,96 @@ window.IME_MESH_EDGES = [[0, 1], [0, 5], [0, 6], [0, 7], [1, 7], [1, 8], [2, 3],
       const rc = svg.getBoundingClientRect();
       if (Math.abs(rc.width - W) > 1 || Math.abs(rc.height - H) > 1) size();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      placePlanet(rc);
       N.forEach(n => { n.s = toScreen(n.lo + n.ax * Math.sin(t * n.wx + n.px), n.la + n.ay * Math.sin(t * n.wy + n.py), rc); });
+      const gl = pl0(); if (gl) { const pr = gl.getBoundingClientRect(); PL.s = [pr.left + pr.width / 2 - rc.left, pr.top + pr.height / 2 - rc.top]; PL.r = pr.width / 2; }
       const ref = (() => { const a = toScreen(10, 38, rc), b = toScreen(13, 38, rc); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) / (3 * 111 * Math.cos(38 * D)) : 1; })();
-      /* brins ondulants, à la manière de Métis : une onde lente court le long de chaque fil, qui respire, apparaît et s'efface */
       ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.globalCompositeOperation = "lighter";
       const live = [];
       PAIRS.forEach((e, ei) => {
-        const A = e.a.s, B = e.b.s; if (!A || !B) return;
-        const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = len / ref; if (d > e.max || len < 2) return;
+        let A = e.a.s, B = e.b.s; if (!A || !B) return;
+        if (e.pl) { const dx0 = B[0] - A[0], dy0 = B[1] - A[1], l0 = Math.hypot(dx0, dy0) || 1; A = [A[0] + dx0 / l0 * (PL.r + 4), A[1] + dy0 / l0 * (PL.r + 4)]; }
+        const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = len / ref; if ((!e.pl && d > e.max) || len < 2) return;
         const br = Math.sin(t * e.w + e.p); if (br <= 0) return;
-        const al = Math.pow(1 - d / e.max, 1.2) * br * br; if (al < .02) return;
-        const nx = -dy / len, ny = dx / len, m = 12, amp = Math.min(3.2, len * .06);
+        const al = (e.pl ? .8 : Math.pow(1 - d / e.max, .9)) * br * br; if (al < .02) return;
+        const nx = -dy / len, ny = dx / len, m = 18, amp = Math.min(7, len * .07);
         const pts = [];
-        for (let j = 0; j <= m; j++) { const u = j / m, off = amp * Math.sin(Math.PI * u) * Math.sin(j * .7 - t * 1.5 + ei * .9); pts.push([A[0] + dx * u + nx * off, A[1] + dy * u + ny * off]); }
+        for (let j = 0; j <= m; j++) { const u = j / m, off = amp * Math.sin(Math.PI * u) * Math.sin(j * .55 - t * 2.2 + ei * .9); pts.push([A[0] + dx * u + nx * off, A[1] + dy * u + ny * off]); }
         e.pts = pts;
-        [[4, .045], [1, .34]].forEach(([w, a]) => {
+        [[5, .05], [1.1, .42]].forEach(([w, a]) => {
           ctx.lineWidth = w; ctx.strokeStyle = `rgba(95,225,217,${(a * al).toFixed(3)})`;
           ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let j = 1; j <= m; j++) ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
         });
-        if (al > .35) live.push(e);
+        if (al > .3) live.push(e);
       });
-      ctx.globalCompositeOperation = "source-over";
-      N.forEach(n => { if (n.sea && n.s) { ctx.fillStyle = "rgba(214,248,255,.22)"; ctx.fillRect(n.s[0] - .8, n.s[1] - .8, 1.6, 1.6); } });
+      N.forEach(n => { if (n.s) { const g = ctx.createRadialGradient(n.s[0], n.s[1], 0, n.s[0], n.s[1], 4); g.addColorStop(0, "rgba(190,255,250,.55)"); g.addColorStop(1, "rgba(95,225,217,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.s[0], n.s[1], 4, 0, 7); ctx.fill(); } });
       if (!reduce) {
-        if (sparks.length < 14 && live.length && Math.random() < .25) { const e = live[Math.random() * live.length | 0], f = Math.random() < .5; sparks.push({ e, f, u: 0, v: rnd(.25, .5) }); }
+        while (sparks.length < 26 && live.length && Math.random() < .5) { const e = live[Math.random() * live.length | 0]; sparks.push({ e, f: Math.random() < .5, u: 0, v: rnd(.3, .6) }); }
         sparks = sparks.filter(s => { s.u += dt * s.v; if (s.u >= 1) return false;
           const pts = s.e.pts; if (!pts || !s.e.a.s || !s.e.b.s) return false;
           const uu = (s.f ? 1 - s.u : s.u) * (pts.length - 1), i0 = Math.min(pts.length - 2, uu | 0), f = uu - i0;
-          const x = pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * f, y = pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * f, a = Math.sin(s.u * Math.PI) * .85;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, 5); g.addColorStop(0, `rgba(235,253,255,${a})`); g.addColorStop(1, "rgba(150,230,250,0)");
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); return true; });
-        /* de temps en temps, un brin part vers la planète des partenaires internationaux */
-        const gl = pl0();
-        if (gl && WEST.length) {
-          nextThread -= dt;
-          if (nextThread <= 0) { nextThread = rnd(2.5, 5); threads.push({ n: WEST[Math.random() * WEST.length | 0], u: 0, v: rnd(.22, .32) }); }
-          const pr = gl.getBoundingClientRect(), P2 = [pr.left + pr.width / 2 - rc.left, pr.top + pr.height / 2 - rc.top];
-          threads = threads.filter(th => { th.u += dt * th.v; if (th.u >= 1.6 || !th.n.s) return false;
-            const A = th.n.s, C = [(A[0] + P2[0]) / 2, Math.min(A[1], P2[1]) - 60];
-            const head = Math.min(1, th.u), a = th.u < 1 ? .38 : .38 * (1 - (th.u - 1) / .6);
-            ctx.lineWidth = 1; ctx.strokeStyle = `rgba(95,225,217,${a.toFixed(3)})`; ctx.beginPath(); ctx.moveTo(A[0], A[1]);
-            for (let s = 1; s <= 24; s++) { const u = s / 24 * head, x = (1 - u) * (1 - u) * A[0] + 2 * u * (1 - u) * C[0] + u * u * P2[0], y = (1 - u) * (1 - u) * A[1] + 2 * u * (1 - u) * C[1] + u * u * P2[1]; ctx.lineTo(x, y); }
-            ctx.stroke(); return true; });
-        }
+          const x = pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * f, y = pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * f, a = Math.sin(s.u * Math.PI) * .9;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, 6); g.addColorStop(0, `rgba(235,253,255,${a})`); g.addColorStop(1, "rgba(95,225,217,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); return true; });
       }
+      ctx.globalCompositeOperation = "source-over";
     }
     requestAnimationFrame(frame);
+  }
+  /* la planète affleure aux îles au large du Maroc (Canaries) */
+  function placePlanet(rc) {
+    const el = document.querySelector(".planet"); if (!el || innerWidth < 900) return;
+    const q = toScreen(-17.2, 28.6, rc); if (!q) return;
+    const g = el.querySelector(".globe"), gw = g.offsetWidth || 92;
+    el.style.left = (rc.left + q[0] - gw / 2 - 70) + "px"; el.style.top = (rc.top + q[1] - gw / 2 - g.offsetTop) + "px";
   }
 
   /* ---------- démarrage ---------- */
   const screenVB = () => { vb = { x: 0, y: 0, w: innerWidth, h: innerHeight }; vbT = { ...vb }; svg.setAttribute("viewBox", `0 0 ${innerWidth} ${innerHeight}`); };
   function redrawAll() {
     gLand.querySelectorAll("path").forEach(el => el._g && el.setAttribute("d", el._g.map(poly => poly.map(ring).join("")).join("")));
-    syncMask(); drawCities(); placeLabels();
+    farBorders(); drawCities(); placeLabels();
   }
   if (G) { screenVB(); addEventListener("ime:cam", () => { screenVB(); redrawAll(); }); }
   else { const s = fit(HOME); vb = { x: s.x - s.w * .15, y: s.y - s.h * .15, w: s.w * 1.3, h: s.h * 1.3 }; vbT = s; tick(); addEventListener("resize", () => { vbT = current && current !== "monde" ? fit(boxOf(current)) : fit(HOME); vb = { ...vbT }; tick(); }); }
   drawCities(); placeLabels(); farBorders(); plexus();
   document.body.classList.add("map-v3");
   { const hd = document.querySelector(".site-header"), sh = () => document.documentElement.style.setProperty("--hdr", Math.round(hd ? hd.getBoundingClientRect().bottom : 96) + "px"); sh(); addEventListener("resize", sh); setTimeout(sh, 400); }
+})();
+
+</script>
+<script>
+/* IME — aperçu du réseau (reprise 37) : au survol d'un pays du réseau, toute la carte se soulève et le curseur devient une main ;
+   un clic ouvre l'exploration (géré par home.js sur #reseau). */
+(() => {
+ const init = () => {
+  const net = document.getElementById("reseau"), GEO = window.IME_GEO;
+  if (!net || !GEO || !window.IME_PROJ || net.querySelector(".net-hover")) return;
+  const NS = "http://www.w3.org/2000/svg", root = document.documentElement;
+  const C = { ...(window.IME_COUNTRIES || {}) };
+  Object.entries(window.IME_EXTRA_COUNTRIES || {}).forEach(([fr, v]) => { if (!C[fr]) C[fr] = v; });
+  const EN = new Set(Object.entries(C).filter(([fr]) => fr !== "États-Unis").map(([, v]) => v[0]));
+  const countries = GEO.filter(c => EN.has(c.n));
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "net-hover"); svg.setAttribute("aria-hidden", "true");
+  const g = document.createElementNS(NS, "g"); svg.appendChild(g); net.appendChild(svg);
+  const paths = countries.map(c => { const p = document.createElementNS(NS, "path"); p._g = c.p; g.appendChild(p); return p; });
+  const ring = r => { let s = "", n = 0; for (const [lon, lat] of r) { const q = window.IME_PROJ(lat, lon); if (!q) continue; s += (n++ ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); } return n > 2 ? s + "Z" : ""; };
+  let key = "", odd = 0;
+  const tick = () => {
+    requestAnimationFrame(tick);
+    const on = net.classList.contains("is-map") && !root.classList.contains("net-exploring");
+    svg.classList.toggle("on", on);
+    if (!on || (odd = 1 - odd)) return;
+    const k = (window.IME_CAMSTR || "") + innerWidth + "x" + innerHeight;
+    if (k === key) return; key = k;
+    svg.setAttribute("viewBox", `0 0 ${innerWidth} ${innerHeight}`);
+    paths.forEach(p => p.setAttribute("d", p._g.map(poly => poly.map(ring).join("")).join("")));
+  };
+  requestAnimationFrame(tick);
+  g.addEventListener("pointerover", () => svg.classList.add("lift"));
+  g.addEventListener("pointerleave", () => svg.classList.remove("lift"));
+ };
+ if (window.IME_PROJ) init(); else addEventListener("load", init);
 })();
 
 </script>

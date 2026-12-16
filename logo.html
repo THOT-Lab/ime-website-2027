@@ -1619,6 +1619,25 @@ body.map-v3 #map .far .land{stroke:rgba(205,242,250,.2)!important;stroke-width:.
 .map-panel.v3p .v3 .empty p{color:#eefbff}
 .map-panel.v3p .v3 .adh{background:#eafaff;color:#06395a}
 .map-panel.v3p .v3 .plogo{background:#fff;border-radius:6px;padding:2px 4px}
+/* p37 */
+/* p37 — aperçu du réseau : titre centré, carte qui se soulève au survol ; carte : points lumineux, frontières estompées, bouton retour */
+#reseau .network-hint{display:none!important}
+#reseau .network-surface{cursor:default}
+#reseau .wrap>div:first-child{align-self:center;text-align:center;margin-top:10vh}
+.net-hover{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
+.net-hover.on{opacity:1}
+.net-hover.on path{pointer-events:all;cursor:pointer}
+.net-hover g{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.net-hover path{fill:#46d0dc;fill-opacity:0;stroke:#eafdff;stroke-opacity:0;stroke-width:1;transition:fill-opacity .45s,stroke-opacity .45s}
+.net-hover.lift g{transform:translateY(-7px);filter:drop-shadow(0 12px 14px rgba(0,10,25,.55)) drop-shadow(0 0 16px rgba(86,211,230,.45))}
+.net-hover.lift path{fill-opacity:.2;stroke-opacity:.55}
+body.map-v3 #map .land:not(.cl){stroke:none!important}
+body.map-v3 #map .far{display:none}
+body.map-v3 #map .stubs path{fill:none;stroke:rgba(205,242,250,.55);stroke-width:.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+body.map-v3 #map .st .halo{fill:var(--c);opacity:.28;filter:blur(2.5px);transform-box:fill-box;transform-origin:center;animation:v3halo 3.6s ease-in-out infinite var(--d)}
+body.map-v3 #map .st .dot{fill:color-mix(in srgb,var(--c) 55%,#fff);filter:drop-shadow(0 0 3px var(--c))}
+.planet{bottom:auto;transition:opacity .3s}
+.net-explore-layer .hud-row .back.return-home,.net-explore-layer .map-hud .back.return-home{width:auto;height:auto;font-size:13px;gap:12px;padding:12px 20px;border-radius:999px;border:1px solid #a2daeb55;background:#0b3451d9;color:#e7faff;font-weight:700;box-shadow:0 8px 24px #0002;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
 </style>
 
