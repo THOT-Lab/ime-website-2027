@@ -1563,6 +1563,70 @@ body.map-v3 #map .relief .rl.up use{transform:translateY(var(--ty));opacity:1}
 .missions-ring{width:236px;height:236px}
 .missions-ring text{font-size:11.2px}
 .missions-ring .mr-rot{animation-duration:62s}
+/* p34 */
+/* p34 — engagements en ronds, méthodes en pastille unique, titres plus sobres */
+#missions .h2,#reseau .h2{font-size:clamp(28px,2.9vw,42px);line-height:1.08}
+#missions .eng-wrap{grid-template-columns:minmax(0,1fr) minmax(320px,420px);column-gap:40px}
+#missions .spider{width:min(100%,660px);height:auto;aspect-ratio:1;margin:6px auto 0;justify-self:center}
+.spider .spoke{stroke-opacity:.75;stroke-width:1.6}
+.spider .hub{width:22%;height:22%;box-shadow:0 0 50px #2bb3c066,inset 0 0 0 1px #bdf4ff40}
+.spider .hub b{font-size:clamp(26px,2.6vw,38px)}
+.spider .eng{cursor:pointer;outline:none}
+.spider .eng .card,.spider .eng.right .card,.spider .eng.left .card,.spider .eng.mid .card{aspect-ratio:1;height:auto;padding:0 3.8cqw;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#06223a;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 0 4px #04182b99,0 16px 30px -18px #000;transition:box-shadow .3s,border-color .3s}
+#missions .spider{container-type:inline-size}
+.spider .eng .card{width:29.2cqw!important}
+.spider .eng .card>*{transition:opacity .3s}
+.spider .eng .card .n{display:grid;place-items:center;width:24px;height:24px;margin:0 0 5px;border-radius:50%;background:var(--c);color:#04182b;font:800 12.5px/1 var(--sans);font-style:normal;box-shadow:0 0 12px var(--c)}
+.spider .eng h3{display:block;margin:0 0 4px;padding:0;border:0;font:750 clamp(12.5px,.98vw,14.5px)/1.14 var(--sans);color:#fff}
+.spider .eng ul{font-size:clamp(9.5px,.72vw,11px);line-height:1.25;color:#c3e3ee}
+.spider .eng li::before{content:none}
+.spider.focus .eng:not(.on) .card{opacity:1}
+.spider.focus .eng:not(.on) .card>*{opacity:.4}
+.spider.focus .spoke:not(.on){stroke-opacity:.3}
+.spider .eng.on .card,.spider .eng:focus-visible .card{border-color:var(--c);box-shadow:0 0 0 4px #04182b99,0 0 0 1px var(--c),0 0 34px -4px var(--c)}
+#missions .meth-box{background:#0a2d4a40;border:1.5px dashed #bdf4ff59;box-shadow:none;padding:24px 22px 18px;border-radius:28px}
+#missions .meth-box .meth-list{gap:2px}
+#missions .meth-box .meth{background:none!important;border:0!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;padding:10px 10px;cursor:pointer;transition:background .25s,box-shadow .25s}
+#missions .meth-box .meth:hover,#missions .meth-box .meth.on,#missions .meth-box .meth:focus-visible{background:#1b5a7d55!important;box-shadow:0 0 22px -4px #56d3e666;outline:none}
+@media(max-width:1100px){#missions .eng-wrap{grid-template-columns:1fr}#missions .spider{width:min(100%,560px)}}
+@media(max-width:700px){#missions .spider{aspect-ratio:auto;container-type:normal}.spider .eng .card{width:auto!important;aspect-ratio:auto;border-radius:18px;padding:12px 14px;align-items:flex-start;text-align:left}}
+/* p34 — carte : étoiles vues de face, maillage vivant, frontières qui s'estompent, planète, fenêtre sombre */
+body.map-v3 #map .st{pointer-events:none}
+body.map-v3 #map .st .glow{fill:var(--c);opacity:.16;stroke:none}
+body.map-v3 #map .st .ray{stroke:var(--c);stroke-width:.9;stroke-linecap:round;opacity:.75;fill:none;animation:v3tw 4.6s ease-in-out infinite var(--d)}
+body.map-v3 #map .st .ray.d{stroke-width:.7;opacity:.45}
+body.map-v3 #map .st .core{fill:color-mix(in srgb,var(--c) 45%,#fff);stroke:none}
+@keyframes v3tw{0%,100%{opacity:.5}50%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){body.map-v3 #map .st .ray{animation:none}}
+body.map-v3 #map .core,body.map-v3 #map .halo{filter:none;animation:none}
+body.map-v3 #map .mesh{display:none}
+.map-shell canvas.plexus{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+body.map-v3 #map .far .land{stroke:rgba(205,242,250,.2)!important;stroke-width:.6!important;fill-opacity:0!important}
+.planet{left:max(40px,3vw);right:auto;top:auto;bottom:16vh;transform:none;flex-direction:column-reverse}
+.planet .globe{width:92px;height:92px;background:none!important;animation:none!important;box-shadow:0 0 0 1px #bdf4ff33,0 0 34px #56d3e64d}
+.planet .globe canvas{display:block;width:100%;height:100%;border-radius:50%}
+.planet .globe::before{inset:-12px;border-color:#bdf4ff40}
+.planet:hover .globe,.planet:focus-visible .globe{box-shadow:0 0 0 1px #d1fcffaa,0 0 46px 6px #56d3e680}
+.planet .pl-label{opacity:.85;transform:none}
+@media(max-width:900px){.planet{left:16px;bottom:18px}.planet .globe{width:62px;height:62px}}
+.map-panel.v3p .v3 h3{color:#9fcfdf}
+.map-panel.v3p .v3 h3 em{background:#bdf4ff1f;color:#dff6fb}
+.map-panel.v3p .v3 .grp{background:#ffffff08;border-color:#a2daeb33}
+.map-panel.v3p .v3 .grp:hover{border-color:#a2daeb80;box-shadow:0 0 22px -6px #56d3e677}
+.map-panel.v3p .v3 .grp summary{color:#eefbff}
+.map-panel.v3p .v3 .grp summary em{color:#9fcfdf}
+.map-panel.v3p .v3 .grp summary::after{border-color:#9fcfdf}
+.map-panel.v3p .v3 .mrow{border-top-color:#a2daeb26}
+.map-panel.v3p .v3 .mrow b{color:#f4fbfd}
+.map-panel.v3p .v3 .mrow .fn{color:#c6e2ec}
+.map-panel.v3p .v3 .mrow .city{color:#8fb7c7}
+.map-panel.v3p .v3 .mrow .desc{color:#a9cbd8}
+.map-panel.v3p .v3 .acts a,.map-panel.v3p .v3 .prow{background:#ffffff0d;border-color:#a2daeb40;color:#eefbff}
+.map-panel.v3p .v3 .acts a:hover,.map-panel.v3p .v3 .prow:hover{border-color:#a2daeb99;box-shadow:0 0 18px -4px #56d3e699}
+.map-panel.v3p .v3 .empty{background:#ffffff0a;border-color:#a2daeb33}
+.map-panel.v3p .v3 .empty p{color:#eefbff}
+.map-panel.v3p .v3 .adh{background:#eafaff;color:#06395a}
+.map-panel.v3p .v3 .plogo{background:#fff;border-radius:6px;padding:2px 4px}
 
 </style>
 <script>document.documentElement.classList.add("arrive");addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.remove("arrive"),60))</script>
