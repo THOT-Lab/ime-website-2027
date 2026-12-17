@@ -1809,6 +1809,67 @@ body.map-v3 #map .st .dot{fill:color-mix(in srgb,var(--c) 55%,#fff);filter:drop-
 .spider .hub b{font-size:clamp(16px,5.2cqw,30px)}
 .eng-modal[hidden]{display:none}
 .eng-modal .em-lead+.em-acts{margin-top:14px}
+/* p39 */
+/* p39 — aperçu du réseau : surbrillance simple, titre au centre et plus tardif ; page Adhérer resserrée */
+.net-hover g{transform:none!important;filter:none!important}
+.net-hover path{fill:#46d0dc;fill-opacity:0;stroke:none;transition:fill-opacity .45s,filter .45s}
+.net-hover.on path{pointer-events:all;cursor:pointer}
+.net-hover.lift path{fill-opacity:.15;filter:drop-shadow(0 0 14px rgba(86,211,230,.5))}
+#reseau .wrap>div:first-child{margin-top:calc(50vh - 150px)}
+#reseau:not(.is-map) .h2{opacity:0!important;transition:opacity .35s!important}
+#reseau.is-map .h2{transition:opacity 1s .35s,transform .6s cubic-bezier(.55,0,.35,1)}
+
+/* ---- Adhérer ---- */
+body[data-page="adherer"] .page-hero{padding-top:118px!important;padding-bottom:30px!important}
+body[data-page="adherer"] .page-hero .display{margin-top:0;font-size:clamp(44px,5vw,74px)}
+body[data-page="adherer"] .page-hero .lead{margin-top:12px}
+body[data-page="adherer"] .page-hero+.section{padding-top:30px;padding-bottom:50px}
+body[data-page="adherer"] .join-v3 .why h2{font-size:clamp(28px,2.8vw,40px)!important;margin:0 0 14px}
+body[data-page="adherer"] .join-v3 .why ol{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px!important}
+body[data-page="adherer"] .join-v3 .why li{flex:0 1 calc((100% - 24px)/3);display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto 1fr;align-content:start;gap:2px 14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:box-shadow .25s,border-color .25s}
+body[data-page="adherer"] .join-v3 .why li:hover{border-color:rgba(43,179,192,.55);box-shadow:0 0 0 3px rgba(43,179,192,.12),0 0 24px rgba(43,179,192,.25)}
+body[data-page="adherer"] .join-v3 .why li::before{content:none!important;display:none}
+body[data-page="adherer"] .join-v3 .why .wi{grid-row:1/span 2;align-self:start;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e4f4f7;color:var(--sea-2)}
+body[data-page="adherer"] .join-v3 .why .wi svg{width:21px;height:21px}
+body[data-page="adherer"] .join-v3 .why li b{font-size:16px;line-height:1.25}
+body[data-page="adherer"] .join-v3 .why li span{font-size:14px;line-height:1.4}
+/* étapes : les pastilles de l'araignée, sur un bandeau sombre */
+body[data-page="adherer"] .join-v3 .steps-after{display:flex;justify-content:center;align-items:center;gap:0;margin:22px 0 22px;padding:22px 18px;border-radius:28px;background:linear-gradient(120deg,#06182b,#0b2a46 55%,#0f3a5c);border:1.5px dashed #bdf4ff59}
+body[data-page="adherer"] .join-v3 .steps-after div{--c:#2BB3C0;flex:none;width:176px;height:176px;margin:0!important;padding:0 20px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#0f3b58,#04182b 72%);border:1.6px solid var(--c);box-shadow:0 0 0 3px #04182b99,0 0 16px -2px var(--c),inset 0 0 16px -8px var(--c);transition:box-shadow .3s}
+body[data-page="adherer"] .join-v3 .steps-after div:hover{box-shadow:0 0 0 3px #04182b99,0 0 0 1px var(--c),0 0 34px -2px var(--c),inset 0 0 20px -8px var(--c)}
+body[data-page="adherer"] .join-v3 .steps-after div:nth-child(2){--c:#7BD3A0}
+body[data-page="adherer"] .join-v3 .steps-after div:nth-child(3){--c:#4C8FD0}
+body[data-page="adherer"] .join-v3 .steps-after div:nth-child(4){--c:#F0C36B}
+body[data-page="adherer"] .join-v3 .steps-after i{font:800 10px/1 var(--sans);letter-spacing:.16em;color:var(--c);font-style:normal}
+body[data-page="adherer"] .join-v3 .steps-after b{font:700 15px/1.15 var(--sans);color:#fff;margin:7px 0 5px}
+body[data-page="adherer"] .join-v3 .steps-after span{font-size:11.5px;line-height:1.3;color:#bfdde8}
+body[data-page="adherer"] .join-v3 .steps-after div+div{margin-left:62px!important}
+body[data-page="adherer"] .join-v3 .steps-after div+div::after{content:none}
+body[data-page="adherer"] .join-v3 .steps-after div+div::before{content:"";position:absolute;left:-54px;top:calc(50% - 7px);width:46px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 14'%3E%3Cpath d='M2 7h40M35 2l6 5-6 5' fill='none' stroke='%238ff3ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #56d3e6)}
+/* formulaire resserré */
+body[data-page="adherer"] .join-v3 .form-card{padding:24px 30px 24px}
+body[data-page="adherer"] .form-card h2{font-size:28px;margin:0}
+body[data-page="adherer"] .form-card .step{margin:16px 0 8px}
+body[data-page="adherer"] .form-card .form{gap:10px 14px;margin-top:0!important}
+body[data-page="adherer"] .form-card .field label{margin-bottom:4px}
+body[data-page="adherer"] .form-card .field input,body[data-page="adherer"] .form-card .field select{padding-top:0;padding-bottom:0;min-height:0;height:38px;font-size:14.5px}
+body[data-page="adherer"] .form-card .field{gap:3px}
+body[data-page="adherer"] .form-card .seg label{padding:11px 13px}
+body[data-page="adherer"] .form-card textarea{min-height:76px;height:76px}
+body[data-page="adherer"] .form-card .fee{margin-top:10px;padding:10px 16px}
+body[data-page="adherer"] .form-card .fee b{font-size:24px}
+body[data-page="adherer"] .form-card .seg label>div{padding:0}
+body[data-page="adherer"] .form-card .submit-row{margin-top:4px}
+body[data-page="adherer"] .file-name{display:inline-flex;align-items:center;gap:8px}
+body[data-page="adherer"] .file-x{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid rgba(11,31,58,.2);background:#fff;color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer;transition:box-shadow .25s,border-color .25s}
+body[data-page="adherer"] .file-x:hover{border-color:#c8553d;color:#c8553d;box-shadow:0 0 12px rgba(200,85,61,.35)}
+body[data-page="adherer"] .back-home{display:none}
+body[data-page="logo"] .return-fixed{top:96px}
+@media(max-width:900px){body[data-page="adherer"] .join-v3 .why li{flex-basis:100%}
+body[data-page="adherer"] .join-v3 .steps-after{flex-direction:column}
+body[data-page="adherer"] .join-v3 .steps-after div+div{margin:40px 0 0!important}
+body[data-page="adherer"] .join-v3 .steps-after div+div::before{left:calc(50% - 23px);top:-28px;transform:rotate(90deg)}}
+body[data-page="adherer"] .field:has(.prio){display:none}
 
 </style>
 
@@ -3477,17 +3538,17 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
     /* un maillage large : peu de nœuds, bien espacés sur toute la mer, plus quelques villes du réseau */
     const N = [];
     const pool = (window.IME_MESH || []).map(([la, lo]) => ({ la, lo, sea: 1 })).sort(() => Math.random() - .5);
-    pool.forEach(n => { if (N.every(m => km(m, n) > 290)) N.push(n); });
-    Object.values(cities).map(o => ({ la: o.c[0], lo: o.c[1], sea: 0 })).sort(() => Math.random() - .5).forEach(n => { if (N.every(m => km(m, n) > 240)) N.push(n); });
-    N.forEach(n => { n.ax = n.sea ? rnd(.6, 1.1) : .1; n.ay = n.sea ? rnd(.45, .9) : .08; n.wx = rnd(.22, .5); n.wy = rnd(.18, .45); n.px = rnd(0, 7); n.py = rnd(0, 7); });
+    pool.forEach(n => { if (N.every(m => km(m, n) > 235)) N.push(n); });
+    Object.values(cities).map(o => ({ la: o.c[0], lo: o.c[1], sea: 0 })).sort(() => Math.random() - .5).forEach(n => { if (N.every(m => km(m, n) > 200)) N.push(n); });
+    N.forEach(n => { n.ax = n.sea ? rnd(.25, .45) : .04; n.ay = n.sea ? rnd(.2, .35) : .03; n.wx = rnd(.035, .07); n.wy = rnd(.03, .06); n.px = rnd(0, 7); n.py = rnd(0, 7); });
     const PAIRS = [];
     for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
-      const d = km(N[i], N[j]), max = N[i].sea && N[j].sea ? 640 : 520;
-      if (d < max) PAIRS.push({ a: N[i], b: N[j], max, w: rnd(.35, .8), p: rnd(0, 7) });
+      const d = km(N[i], N[j]), max = N[i].sea && N[j].sea ? 500 : 430;
+      if (d < max) PAIRS.push({ a: N[i], b: N[j], max, w: rnd(.04, .1), p: rnd(0, 7), fl: Math.random() < .25 });
     }
     /* la planète des partenaires internationaux est un nœud comme les autres : les brins vont et viennent */
     const PL = { pl: 1 };
-    N.filter(n => n.lo < 4 && n.la < 40).sort((a, b) => a.lo - b.lo).slice(0, 6).forEach(n => PAIRS.push({ a: PL, b: n, max: 1e9, pl: 1, w: rnd(.3, .6), p: rnd(0, 7) }));
+    N.filter(n => n.lo < 4 && n.la < 40).sort((a, b) => a.lo - b.lo).slice(0, 5).forEach(n => PAIRS.push({ a: PL, b: n, max: 1e9, pl: 1, w: rnd(.05, .09), p: rnd(0, 7) }));
     let sparks = [], last = 0, W = 0, H = 0, dpr = 1;
     const size = () => { const r = svg.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
     size(); addEventListener("resize", size);
@@ -3509,11 +3570,13 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
         let A = e.a.s, B = e.b.s; if (!A || !B) return;
         if (e.pl) { const dx0 = B[0] - A[0], dy0 = B[1] - A[1], l0 = Math.hypot(dx0, dy0) || 1; A = [A[0] + dx0 / l0 * (PL.r + 4), A[1] + dy0 / l0 * (PL.r + 4)]; }
         const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = len / ref; if ((!e.pl && d > e.max) || len < 2) return;
-        const br = Math.sin(t * e.w + e.p); if (br <= 0) return;
-        const al = (e.pl ? .8 : Math.pow(1 - d / e.max, .9)) * br * br; if (al < .02) return;
-        const nx = -dy / len, ny = dx / len, m = 18, amp = Math.min(7, len * .07);
+        const sn = Math.sin(t * e.w + e.p);
+        /* maillage stable : la plupart des liens restent, quelques-uns s'allument et s'éteignent lentement ; vers la planète, rarement */
+        const br = e.pl ? Math.pow(Math.max(0, (sn - .72) / .28), 1.5) : e.fl ? Math.max(0, sn) : .7 + .3 * sn;
+        const al = (e.pl ? .75 : Math.pow(1 - d / e.max, .55)) * br; if (al < .02) return;
+        const nx = -dy / len, ny = dx / len, m = 18, amp = Math.min(3, len * .03);
         const pts = [];
-        for (let j = 0; j <= m; j++) { const u = j / m, off = amp * Math.sin(Math.PI * u) * Math.sin(j * .55 - t * 2.2 + ei * .9); pts.push([A[0] + dx * u + nx * off, A[1] + dy * u + ny * off]); }
+        for (let j = 0; j <= m; j++) { const u = j / m, off = amp * Math.sin(Math.PI * u) * Math.sin(j * .5 - t * .35 + ei * .9); pts.push([A[0] + dx * u + nx * off, A[1] + dy * u + ny * off]); }
         e.pts = pts;
         [[5, .05], [1.1, .42]].forEach(([w, a]) => {
           ctx.lineWidth = w; ctx.strokeStyle = `rgba(95,225,217,${(a * al).toFixed(3)})`;
@@ -3523,7 +3586,7 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
       });
       N.forEach(n => { if (n.s) { const g = ctx.createRadialGradient(n.s[0], n.s[1], 0, n.s[0], n.s[1], 4); g.addColorStop(0, "rgba(190,255,250,.55)"); g.addColorStop(1, "rgba(95,225,217,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.s[0], n.s[1], 4, 0, 7); ctx.fill(); } });
       if (!reduce) {
-        while (sparks.length < 26 && live.length && Math.random() < .5) { const e = live[Math.random() * live.length | 0]; sparks.push({ e, f: Math.random() < .5, u: 0, v: rnd(.3, .6) }); }
+        while (sparks.length < 3 && live.length && Math.random() < .012) { const e = live[Math.random() * live.length | 0]; sparks.push({ e, f: Math.random() < .5, u: 0, v: rnd(.12, .2) }); }
         sparks = sparks.filter(s => { s.u += dt * s.v; if (s.u >= 1) return false;
           const pts = s.e.pts; if (!pts || !s.e.a.s || !s.e.b.s) return false;
           const uu = (s.f ? 1 - s.u : s.u) * (pts.length - 1), i0 = Math.min(pts.length - 2, uu | 0), f = uu - i0;
@@ -3540,7 +3603,7 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
     const el = document.querySelector(".planet"); if (!el || innerWidth < 900) return;
     const q = toScreen(-17.2, 28.6, rc); if (!q) return;
     const g = el.querySelector(".globe"), gw = g.offsetWidth || 92;
-    el.style.left = (rc.left + q[0] - gw / 2 - 70) + "px"; el.style.top = (rc.top + q[1] - gw / 2 - g.offsetTop) + "px";
+    el.style.left = (rc.left + q[0] - gw / 2 - 170) + "px"; el.style.top = (rc.top + q[1] - gw / 2 - g.offsetTop + 80) + "px";
   }
 
   /* ---------- démarrage ---------- */
@@ -3558,8 +3621,9 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
 
 </script>
 <script>
-/* IME — aperçu du réseau (reprise 37) : au survol d'un pays du réseau, toute la carte se soulève et le curseur devient une main ;
-   un clic ouvre l'exploration (géré par home.js sur #reseau). */
+/* IME — aperçu du réseau (reprise 39) : au survol d'un pays du réseau, la carte passe en surbrillance (sans se soulever)
+   et le curseur devient une main ; un clic ouvre l'exploration (géré par home.js sur #reseau).
+   Un seul tracé pour tous les pays : aucune frontière n'apparaît. Actif seulement quand la carte remplit l'écran. */
 (() => {
  const init = () => {
   const net = document.getElementById("reseau"), GEO = window.IME_GEO;
@@ -3570,23 +3634,25 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
   const EN = new Set(Object.entries(C).filter(([fr]) => fr !== "États-Unis").map(([, v]) => v[0]));
   const countries = GEO.filter(c => EN.has(c.n));
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "net-hover"); svg.setAttribute("aria-hidden", "true");
-  const g = document.createElementNS(NS, "g"); svg.appendChild(g); net.appendChild(svg);
-  const paths = countries.map(c => { const p = document.createElementNS(NS, "path"); p._g = c.p; g.appendChild(p); return p; });
+  const path = document.createElementNS(NS, "path"); svg.appendChild(path); net.appendChild(svg);
   const ring = r => { let s = "", n = 0; for (const [lon, lat] of r) { const q = window.IME_PROJ(lat, lon); if (!q) continue; s += (n++ ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); } return n > 2 ? s + "Z" : ""; };
   let key = "", odd = 0;
+  const off = () => svg.classList.remove("lift");
   const tick = () => {
     requestAnimationFrame(tick);
-    const on = net.classList.contains("is-map") && !root.classList.contains("net-exploring");
-    svg.classList.toggle("on", on);
+    const r = net.getBoundingClientRect();
+    const on = net.classList.contains("is-map") && !root.classList.contains("net-exploring") && r.top < innerHeight * .3 && r.bottom > innerHeight * .9;
+    if (svg.classList.contains("on") !== on) { svg.classList.toggle("on", on); if (!on) off(); }
     if (!on || (odd = 1 - odd)) return;
     const k = (window.IME_CAMSTR || "") + innerWidth + "x" + innerHeight;
     if (k === key) return; key = k;
     svg.setAttribute("viewBox", `0 0 ${innerWidth} ${innerHeight}`);
-    paths.forEach(p => p.setAttribute("d", p._g.map(poly => poly.map(ring).join("")).join("")));
+    path.setAttribute("d", countries.map(c => c.p.map(poly => poly.map(ring).join("")).join("")).join(""));
   };
   requestAnimationFrame(tick);
-  g.addEventListener("pointerover", () => svg.classList.add("lift"));
-  g.addEventListener("pointerleave", () => svg.classList.remove("lift"));
+  path.addEventListener("pointerenter", () => svg.classList.add("lift"));
+  path.addEventListener("pointerleave", off);
+  addEventListener("scroll", off, { passive: true });
  };
  if (window.IME_PROJ) init(); else addEventListener("load", init);
 })();
