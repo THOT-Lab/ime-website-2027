@@ -1910,6 +1910,21 @@ body[data-page="adherer"] .join-v3 .steps-after i{color:#fff;opacity:.9}
 body[data-page="adherer"] .join-v3 .steps-after span{color:#e4f4f8}
 body[data-page="adherer"] .join-v3 .steps-after div+div::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 14'%3E%3Cpath d='M2 7h40M35 2l6 5-6 5' fill='none' stroke='%231f9fb3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;filter:drop-shadow(0 0 3px rgba(43,179,192,.45))!important}
 @media(max-width:1000px){body[data-page="adherer"] .join-v3 .why ol{flex-wrap:wrap!important}body[data-page="adherer"] .join-v3 .why li{flex-basis:calc(50% - 5px)!important}}
+/* p42 */
+/* p42 — trois pastilles d'accueil, organisation allégée, barre abaissée, logos des partenaires sans pastilles */
+.missions-orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.missions-orbit .mr-bg{fill:#0a2d4a99;stroke:none}
+.missions-orbit .mr-arc{fill:none;stroke-width:2.6;stroke-linecap:round;opacity:.9}
+.missions-orbit text{fill:#e9fbff;font:700 12.6px/1 var(--sans);letter-spacing:.1em}
+.missions-orbit .mr-c{font:700 18px/1 var(--sans);letter-spacing:.01em;text-anchor:middle;fill:#fff}
+.missions-orbit .mr-rot{transform-origin:100px 100px;animation:mrspin 62s linear infinite}
+@media(prefers-reduced-motion:reduce){.missions-orbit .mr-rot{animation:none}}
+.org-orbit:hover .orb-illu{transform:scale(1.03)!important}
+.side-rail{top:160px!important}
+.v3 .plogos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 26px;padding:20px 18px;margin-top:8px;border-radius:18px;background:#fff}
+.v3 .plg{display:grid;place-items:center;border-radius:8px;transition:filter .3s}
+.v3 .plg:hover,.v3 .plg:focus-visible{outline:none;filter:drop-shadow(0 0 8px rgba(43,179,192,.6))}
+.v3 .plg img{display:block;max-width:150px;max-height:46px;object-fit:contain}
 
 </style>
 
@@ -3068,6 +3083,9 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
       ${p.orgDesc ? `<p class="desc">${esc(p.orgDesc)}</p>` : ""}
       <div class="acts">${link}<a href="mailto:info@ime-eau.org?subject=${encodeURIComponent("Mise en relation — " + p.name)}">${I.mail || ""} Contacter via l'IME</a></div></div>`;
   }
+  function partnerLogo(p) { /* p42 */
+    return p.logo ? `<a class="plg" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.name)}"><img src="${p.logo}" alt="${esc(p.name)}"></a>` : "";
+  }
   function partnerRow(p) {
     return `<a class="prow" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="plogo">${p.logo ? `<img src="${p.logo}" alt="">` : ""}</span><b>${esc(p.name)}</b></a>`;
   }
@@ -3076,17 +3094,19 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
     const groups = ORDER.map(k => [k, list.filter(p => p.cat === k).sort((a, b) => a.nom.localeCompare(b.nom))]).filter(g => g[1].length);
     return `<div class="v3"><h2>${esc(fr)}</h2><p class="v3sub">${SUB}</p>
       <h3>Nos membres${list.length ? ` <em>${list.length}</em>` : ""}</h3>
-      ${list.length ? groups.map(([k, arr], i) => `<details class="grp" style="--c:${CAT[k].c}"${groups.length === 1 || i === 0 ? " open" : ""}><summary><i></i>${esc(CAT[k].label)}<em>${arr.length}</em></summary><div class="rows">${arr.map(member).join("")}</div></details>`).join("")
+      ${list.length ? groups.map(([k, arr], i) => `<details class="grp" style="--c:${CAT[k].c}"><summary><i></i>${esc(CAT[k].label)}<em>${arr.length}</em></summary><div class="rows">${arr.map(member).join("")}</div></details>`).join("")
         : `<div class="empty"><p>L'IME n'a pas de membres dans ce pays.</p><a class="adh" href="adherer.html">Adhérer ${I.arrow || "→"}</a></div>`}
-      ${parts.length ? `<h3>Nos partenaires <em>${parts.length}</em></h3><div class="plist">${parts.map(partnerRow).join("")}</div>` : ""}</div>`;
+      ${parts.length ? `<h3>Nos partenaires <em>${parts.length}</em></h3><div class="plogos">${parts.map(partnerLogo).join("")}</div>` : ""}</div>`;
   }
   function renderWorld() {
     const parts = PARTNERS.filter(p => p.hq === "monde");
-    return `<div class="v3"><h2>Partenaires internationaux</h2><p class="v3sub">L'IME relie la Méditerranée de l'eau au reste du monde.</p><div class="plist">${parts.map(partnerRow).join("")}</div></div>`;
+    return `<div class="v3"><h2>Partenaires internationaux</h2><p class="v3sub">L'IME relie la Méditerranée de l'eau au reste du monde.</p><div class="plogos">${parts.map(partnerLogo).join("")}</div></div>`;
   }
   const list = panel.querySelector("[data-p-list]");
   function openPanel(html) {
     list.innerHTML = html; list.scrollTop = 0;
+    const fit = img => { const r = img.naturalWidth / img.naturalHeight; if (!r) return; const h = Math.max(22, Math.min(46, Math.sqrt(3000 / r))); img.style.height = h + "px"; img.style.width = Math.min(150, h * r) + "px"; };
+    list.querySelectorAll(".plogos img").forEach(img => img.complete ? fit(img) : img.addEventListener("load", () => fit(img), { once: true }));
     panel.classList.add("open", "v3p"); panel.setAttribute("aria-hidden", "false");
   }
   let current = null;
