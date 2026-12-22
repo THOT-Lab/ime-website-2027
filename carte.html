@@ -3128,10 +3128,12 @@ window.IME_BORDER_STUBS=[[[22.134,48.405],[22.132,48.405],[22.143,48.569],[22.29
   const SUB = "Ministères, collectivités, opérateurs de l'eau, entreprises, associations et experts : celles et ceux qui font l'IME.";
   function member(p) {
     /* p43 : l'acteur (organisation) en titre, le site ou LinkedIn à sa droite, puis description, personne, contact */
-    const head = p.org || p.name, who = p.org && p.prenom ? [p.name, p.fn].filter(Boolean).join(" · ") : p.fn;
-    const link = p.site ? `<a class="hl" href="${esc(p.site)}" target="_blank" rel="noopener">${I.arrow || ""} Site</a>` : `<a class="hl li" href="${esc(p.li)}" target="_blank" rel="noopener">${I.linkedin || ""} LinkedIn</a>`;
+    /* p46 : pour les personnalités et experts, le nom d'abord (LinkedIn à droite), l'institution dessous */
+    const ex = p.cat === "E";
+    const head = ex ? p.name : (p.org || p.name), who = ex ? [p.fn, p.org].filter(Boolean).join(" · ") : (p.org && p.prenom ? [p.name, p.fn].filter(Boolean).join(" · ") : p.fn);
+    const link = (ex ? !p.li && p.site : p.site) ? `<a class="hl" href="${esc(p.site)}" target="_blank" rel="noopener">${I.arrow || ""} Site</a>` : `<a class="hl li" href="${esc(p.li)}" target="_blank" rel="noopener">${I.linkedin || ""} LinkedIn</a>`;
     return `<div class="mrow"><div class="mh"><b>${esc(head)}</b>${link}</div>
-      ${p.orgDesc ? `<p class="desc">${esc(p.orgDesc)}</p>` : ""}${who ? `<span class="fn">${esc(who)}</span>` : ""}${p.ville ? `<span class="city">${esc(p.ville)}</span>` : ""}
+      ${ex && who ? `<span class="fn">${esc(who)}</span>` : ""}${p.orgDesc ? `<p class="desc">${esc(p.orgDesc)}</p>` : ""}${!ex && who ? `<span class="fn">${esc(who)}</span>` : ""}${p.ville ? `<span class="city">${esc(p.ville)}</span>` : ""}
       <div class="acts"><a href="mailto:info@ime-eau.org?subject=${encodeURIComponent("Mise en relation — " + head)}">${I.mail || ""} Contacter via l'IME</a></div></div>`;
   }
   function partnerLogo(p) { /* p42 */
