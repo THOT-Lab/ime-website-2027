@@ -1933,6 +1933,40 @@ body[data-page="organisation"] #statuts{padding-top:30px!important;padding-botto
 body[data-page="organisation"] #statuts .statuts{margin-top:12px!important}
 body[data-page="organisation"] .statuts-dl{width:calc((100% - var(--stg,0px)) / 2);justify-content:center;margin-top:20px}
 @media(max-width:900px){body[data-page="organisation"] .statuts-dl{width:100%}}
+/* p54 */
+/* réseau : la barre de chapitres reste pendant l'exploration */
+body[data-morph="1"] .side-rail{opacity:1!important;pointer-events:auto!important;z-index:85}
+/* le bouton « La force de l'IME » reste au centre de la Méditerranée */
+#reseau .wrap>div:first-child{margin-top:calc(50vh - 150px)!important}
+/* changement de page : l'en-tête et la barre de chapitres restent allumés, seul le contenu fond */
+html.fade-out body,html.arrive body{opacity:1!important}
+body>*:not(.site-header):not(.side-rail):not(script){transition:opacity .42s ease}
+html.fade-out body>*:not(.site-header):not(.side-rail):not(script),html.arrive body>*:not(.site-header):not(.side-rail):not(script){opacity:0}
+html.arrive body>*{transition:none!important}
+html.fade-out .side-rail{opacity:1!important;pointer-events:none}
+.sub-rail a.on i{background:#ff7a59;box-shadow:0 0 10px #ff7a59aa}
+/* fenêtres : flèches */
+.eng-modal .em-nav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:#071f36e6;color:#eafaff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .25s,border-color .25s}
+.eng-modal .em-nav svg{width:22px;height:22px}
+.eng-modal .em-prev{left:calc(50% - min(310px,50% - 24px) - 74px)}
+.eng-modal .em-prev svg{transform:scaleX(-1)}
+.eng-modal .em-next{right:calc(50% - min(310px,50% - 24px) - 74px)}
+.eng-modal .em-nav:hover,.eng-modal .em-nav:focus-visible{outline:none;border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 26px -2px var(--c)}
+@media(max-width:760px){.eng-modal{padding-bottom:86px}.eng-modal .em-nav{top:auto;bottom:18px;margin-top:0;width:48px;height:48px}.eng-modal .em-prev{left:calc(50% - 60px)}.eng-modal .em-next{right:calc(50% - 60px)}}
+.eng-modal .em-card{overscroll-behavior:contain}
+/* sous-pages : barre de chapitres, bouton retour au-dessus, tous les textes alignés sur le titre */
+@media(min-width:901px){
+body[data-page="organisation"] .return-fixed,body[data-page="adherer"] .return-fixed,body[data-page="logo"] .return-fixed{left:14px!important;top:100px!important}
+body[data-page="organisation"],body[data-page="adherer"],body[data-page="logo"]{--cl:max(226px,calc(14px + var(--rbw,186px) + 28px))}
+body[data-page="organisation"] .page-hero .wrap,body[data-page="adherer"] .page-hero .wrap,body[data-page="logo"] .page-hero .wrap,body[data-page="organisation"] .section .wrap,body[data-page="adherer"] .section .wrap,body[data-page="logo"] .section .wrap,body[data-page="organisation"] main .wrap,body[data-page="adherer"] main .wrap,body[data-page="logo"] main .wrap{padding-left:var(--cl)!important}
+body[data-page="organisation"] .page-hero h1,body[data-page="adherer"] .page-hero h1,body[data-page="logo"] .page-hero h1{padding-left:0!important}
+body[data-page="organisation"] .org-join .join{padding-left:var(--cl)!important}
+body[data-page="logo"] .logo-page{padding-left:var(--cl)!important}
+body[data-page="logo"] .logo-board-content h1{padding-left:0!important}
+}
+body[data-page="organisation"] .statuts-dl{margin-top:4px!important}
+body[data-page="organisation"] #statuts{padding-bottom:22px!important}
+body[data-page="organisation"] #statuts .statuts p:last-child{margin-bottom:0}
 
 </style>
 <script>if(/[?&]cam=|histoire\.html/.test(location.href))document.documentElement.classList.add("will-type")</script>
@@ -2434,7 +2468,7 @@ window.IME_TEX={"earth":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
       const r = el.getBoundingClientRect();
       const top = r.top + scrollY;
       // l'image-clé est atteinte quand le centre de l'élément passe au centre de l'écran
-      return { y: top + r.height / 2 - innerHeight / 2, lat: v[0], lon: v[1], alt: v[2], tilt: v[3], shift: v[4] || 0, roll: v[5] || 0, bearing: v[6] || 0, el };
+      return { y: el.id === "reseau" ? top - innerHeight * .3 : top + r.height / 2 - innerHeight / 2, lat: v[0], lon: v[1], alt: v[2], tilt: v[3], shift: v[4] || 0, roll: v[5] || 0, bearing: v[6] || 0, el };
     });
     keys[0].y = 0;
   }
@@ -2459,7 +2493,7 @@ window.IME_TEX={"earth":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     }
     // après la dernière image-clé : la caméra continue de dériver, jamais d'arrêt sur image
     const z = keys[keys.length - 1], d = (y - z.y) / innerHeight;
-    return { ...z, lon: z.lon + 2.2 * d, lat: z.lat - .5 * d, alt: z.alt * (1 + .1 * d) };
+    return { ...z, lon: z.lon + .5 * d, lat: z.lat - .12 * d, alt: z.alt * (1 + .025 * d) }; /* p54 */
   }
   const FORCE = document.body.dataset.morph === "1";
   const cur = { lat: 31, lon: 14, alt: 6.5, tilt: 10, shift: .2, roll: 0, bearing: 0 };
