@@ -2006,6 +2006,24 @@ body[data-page="organisation"],body[data-page="adherer"],body[data-page="logo"]{
 .member-types b{display:flex;align-items:center;gap:12px}
 .member-types b::before{content:"";flex:none;width:18px;height:10px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M1 5h15M12 1l4 4-4 4' fill='none' stroke='%231a9fb3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media(max-width:700px){.gov-list .card,.member-types>div{padding:12px 0!important}}
+/* p58 */
+@media(min-width:901px){
+body.history-page>.return-fixed,.hist-mode>.return-fixed{position:fixed!important;left:14px!important;top:108px!important;width:var(--railw,186px)!important;box-sizing:border-box;justify-content:center;padding:12px 10px!important;border-radius:22px!important;background:#06223acc!important;border:1px solid #a2daeb40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 34px -18px #000!important;font-size:13px!important;white-space:nowrap!important;gap:8px!important}
+body.history-page>.return-fixed:hover,.hist-mode>.return-fixed:hover{box-shadow:0 0 0 1px #56d3e6aa,0 0 24px -4px #56d3e6aa!important}
+body[data-page="adherer"] .page-hero{padding-bottom:26px!important}
+body[data-page="adherer"] .page-hero .lead{margin-bottom:0!important}
+body[data-page="adherer"] section.section{padding-top:30px!important}
+body[data-page="adherer"] .join-v3{margin-right:0!important;max-width:none!important;padding-right:56px!important}
+body[data-page="adherer"] .join-v3>*,body[data-page="adherer"] .join-v3 .why ol{max-width:1080px}
+body[data-page="adherer"] .join-v3 .why h2{margin:0 0 16px!important}
+body[data-page="adherer"] .join-v3 .why ol{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+body[data-page="adherer"] .join-v3 .why li{border-radius:12px!important;padding:16px!important;flex:none!important}
+body[data-page="adherer"] .join-v3 .steps-h{margin:40px 0 16px!important}
+body[data-page="adherer"] .join-v3 .steps-after{container-type:inline-size;display:flex!important;justify-content:space-between!important;margin:0!important;padding:6px 3px!important}
+body[data-page="adherer"] .join-v3 .steps-after>div{flex:none}
+body[data-page="adherer"] .join-v3 .steps-after div+div::before{left:calc(-1 * (100cqw - 4 * 176px - 6px) / 6 - 23px)!important}
+body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-width:1080px;box-sizing:border-box}
+}
 
 </style>
 <script>if(/[?&]cam=|histoire\.html/.test(location.href))document.documentElement.classList.add("will-type")</script>
