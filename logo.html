@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Identité visuelle — Institut méditerranéen de l'eau</title>
+<script>window.IME_VT=!!(window.CSS&&CSS.supports&&CSS.supports("view-transition-name:a")&&("onpagereveal" in window));</script>
 <!-- partage -->
 <link rel="icon" href="assets/meta/favicon-32.png?v=53" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png?v=53">
@@ -2000,6 +2001,25 @@ body[data-page="organisation"] #statuts .statuts p:last-child{margin-bottom:0}
 .mlabel.none span{opacity:.62;font-size:9px;letter-spacing:.14em}
 .plg.plg-dark{background:#0b3451;padding:5px 9px;border-radius:9px}
 @media(max-width:700px){#reseau .h2{font-size:16.5px!important;white-space:nowrap!important;padding:10px 18px!important;gap:10px!important;line-height:1.1!important}}
+/* p56 */
+@view-transition{navigation:auto}
+html{background:#06182b}
+.site-header{view-transition-name:ime-hdr}
+.side-rail{view-transition-name:ime-rail}
+::view-transition-group(ime-hdr),::view-transition-group(ime-rail){animation:none}
+::view-transition-old(ime-hdr),::view-transition-old(ime-rail){display:none}
+::view-transition-new(ime-hdr),::view-transition-new(ime-rail){animation:none}
+::view-transition-old(root){animation:imeVtOut .32s ease both}
+::view-transition-new(root){animation:imeVtIn .48s .08s ease both}
+@keyframes imeVtOut{to{opacity:0}}
+@keyframes imeVtIn{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* bouton retour : même habit que la barre de chapitres, juste au-dessus */
+@media(min-width:901px){
+body:not([data-page="home"]):not(.history-page)>.return-fixed,.net-explore-layer .map-hud .back.return-home{position:fixed!important;left:14px!important;top:108px!important;width:var(--railw,166px)!important;box-sizing:border-box;justify-content:center;padding:12px 10px!important;border-radius:22px!important;background:#06223acc!important;border:1px solid #a2daeb40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 34px -18px #000!important;font-size:13px!important;white-space:nowrap!important;gap:8px!important}
+.side-rail{min-width:186px;box-sizing:border-box}
+body:not([data-page="home"]):not(.history-page)>.return-fixed:hover,.net-explore-layer .map-hud .back.return-home:hover{box-shadow:0 0 0 1px #56d3e6aa,0 0 24px -4px #56d3e6aa!important}
+}
 
 </style>
 
@@ -2211,6 +2231,16 @@ window.IME_LOGO_OPTIONS=[{"n": 1, "src": "data:image/svg+xml;base64,PHN2ZyB4bWxu
 /* p53 */
 (() => { const b = document.querySelector("body:not([data-page=home]) > .return-fixed"); if (!b) return;
   const f = () => document.documentElement.style.setProperty("--rbw", b.offsetWidth + "px");
+  f(); addEventListener("resize", f); addEventListener("load", f); addEventListener("ime:lang", () => setTimeout(f, 60)); })();
+
+/* p56 : largeur de la barre de chapitres, reprise par le bouton retour */
+(() => { const r = document.querySelector(".side-rail"); if (!r) return;
+  const f = () => { const w = r.offsetWidth; if (w) document.documentElement.style.setProperty("--railw", w + "px"); };
+  f(); addEventListener("resize", f); addEventListener("load", f); addEventListener("ime:lang", () => setTimeout(f, 60)); })();
+
+/* p56 : largeur de la barre de chapitres, reprise par le bouton retour */
+(() => { const r = document.querySelector(".side-rail"); if (!r) return;
+  const f = () => { const w = r.offsetWidth; if (w) document.documentElement.style.setProperty("--railw", w + "px"); };
   f(); addEventListener("resize", f); addEventListener("load", f); addEventListener("ime:lang", () => setTimeout(f, 60)); })();
 
 </script><script>
