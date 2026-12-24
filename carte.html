@@ -2177,12 +2177,28 @@ body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-widt
 body.history-page .side-rail{display:flex!important}
 body.history-page .hero-panel .wrap,body.history-page .chapter .wrap{padding-left:190px!important}
 }
+/* p60 */
+@media(min-width:901px){
+html.flying .side-rail,html.fade-out .side-rail,body[data-morph="1"] .side-rail,body.history-page .side-rail{opacity:1!important;pointer-events:auto!important;display:flex!important;visibility:visible!important}
+body.map-page .map-hud .back.return-home{position:fixed!important;left:14px!important;top:108px!important;width:var(--railw,186px)!important;box-sizing:border-box;justify-content:center;padding:12px 10px!important;border-radius:22px!important;background:#06223acc!important;border:1px solid #a2daeb40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 34px -18px #000!important;font-size:13px!important;white-space:nowrap!important;gap:8px!important;z-index:86}
+}
 
 </style>
 
 <meta name="robots" content="noindex"><!-- maquette : à retirer au lancement sur ime-eau.org -->
 </head>
 <body data-page="membres" data-nofooter="1" data-morph="1" class="map-page">
+<!-- p60 rail -->
+<nav class="side-rail sub-rail" aria-label="Accès rapide aux parties">
+  <a href="index.html"><i></i><span>Accueil</span></a>
+  <a class="sub" href="histoire.html"><i></i><span>Notre histoire</span></a>
+  <a class="sub" href="organisation.html"><i></i><span>Organisation</span></a>
+  <a href="index.html#missions"><i></i><span>Nos engagements</span></a>
+  <a class="on" href="carte.html" aria-current="page"><i></i><span>Notre réseau</span></a>
+  <a href="index.html#actualites"><i></i><span>La vie du réseau</span></a>
+  <a href="index.html#partenaires"><i></i><span>Nos partenaires</span></a>
+  <a href="index.html#adherer"><i></i><span>Adhérer</span></a>
+</nav>
 <script>(function(){try{var s=sessionStorage.getItem("ime.snap");if(!s)return;sessionStorage.removeItem("ime.snap");var i=new Image();i.className="ime-snap";i.alt="";i.src=s;document.body.appendChild(i);document.documentElement.classList.add("has-snap")}catch(e){}})()</script>
 
 <section class="descent net-bg" aria-hidden="true"><div class="stage"><div class="fallback"></div><canvas id="globe"></canvas><div class="scroll-cue"></div></div><div class="panels"><div class="panel" data-cam="35.6,17,1.5,0,.13,0,0"></div></div></section>
@@ -2200,7 +2216,7 @@ body.history-page .hero-panel .wrap,body.history-page .chapter .wrap{padding-lef
   <div class="map-tip" role="tooltip" aria-hidden="true"></div>
 
   <section class="map-hud" aria-label="Explorer le réseau">
-    <a class="back return-home" href="index.html?retour=reseau"><span data-icon="left"></span> Accueil</a>
+    <a class="back return-home" href="index.html?retour=reseau">← Retourner à l’accueil</a><!-- p60 -->
     <h1 class="sr-only"><span data-title>Nos membres</span></h1>
 
     <div class="mode" role="tablist" aria-label="Afficher">
