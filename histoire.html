@@ -2024,6 +2024,11 @@ body[data-page="adherer"] .join-v3 .steps-after>div{flex:none}
 body[data-page="adherer"] .join-v3 .steps-after div+div::before{left:calc(-1 * (100cqw - 4 * 176px - 6px) / 6 - 23px)!important}
 body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-width:1080px;box-sizing:border-box}
 }
+/* p59 */
+@media(min-width:901px){
+body.history-page .side-rail{display:flex!important}
+body.history-page .hero-panel .wrap,body.history-page .chapter .wrap{padding-left:190px!important}
+}
 
 </style>
 <script>if(/[?&]cam=|histoire\.html/.test(location.href))document.documentElement.classList.add("will-type")</script>
@@ -2032,6 +2037,17 @@ body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-widt
 <meta name="robots" content="noindex"><!-- maquette : à retirer au lancement sur ime-eau.org -->
 </head>
 <body class="history-page show-history" data-page="histoire">
+<!-- p59 rail -->
+<nav class="side-rail sub-rail" aria-label="Accès rapide aux parties">
+  <a href="index.html"><i></i><span>Accueil</span></a>
+  <a class="sub on" href="histoire.html" aria-current="page"><i></i><span>Notre histoire</span></a>
+  <a class="sub" href="organisation.html"><i></i><span>Organisation</span></a>
+  <a href="index.html#missions"><i></i><span>Nos engagements</span></a>
+  <a href="index.html#reseau"><i></i><span>Notre réseau</span></a>
+  <a href="index.html#actualites"><i></i><span>La vie du réseau</span></a>
+  <a href="index.html#partenaires"><i></i><span>Nos partenaires</span></a>
+  <a href="index.html#adherer"><i></i><span>Adhérer</span></a>
+</nav>
 <script>(function(){try{var s=sessionStorage.getItem("ime.snap");if(!s)return;sessionStorage.removeItem("ime.snap");var i=new Image();i.className="ime-snap";i.alt="";i.src=s;document.body.appendChild(i);document.documentElement.classList.add("has-snap")}catch(e){}})()</script>
 <a class="return-home return-fixed" href="index.html?retour=histoire">← Retourner à l’accueil</a>
 <section class="descent"><div class="stage"><div class="fallback" aria-hidden="true"></div><canvas id="globe" aria-hidden="true"></canvas><div class="markers" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="timeline-rail" aria-label="Chronologie"></div><div class="scroll-cue" aria-hidden="true">Faites défiler pour voyager dans le temps<i></i></div></div><div class="panels">
@@ -2775,7 +2791,7 @@ window.IME_saveSnap = () => { try { const s = window.IME_SNAP && window.IME_SNAP
     if (h) h.style.visibility = "hidden";
     const onScroll = () => {
       if (!end) return;
-      const at = end.getBoundingClientRect().top < innerHeight * .62;
+      const at = end.getClientRects().length > 0 && end.offsetHeight > 0 && end.getBoundingClientRect().top < innerHeight * .62; /* p59b */
       document.body.classList.toggle("at-end", at);
       if (at && !typed && h) { typed = true; typeIn(h, 45); }
     };

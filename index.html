@@ -2172,6 +2172,11 @@ body[data-page="adherer"] .join-v3 .steps-after>div{flex:none}
 body[data-page="adherer"] .join-v3 .steps-after div+div::before{left:calc(-1 * (100cqw - 4 * 176px - 6px) / 6 - 23px)!important}
 body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-width:1080px;box-sizing:border-box}
 }
+/* p59 */
+@media(min-width:901px){
+body.history-page .side-rail{display:flex!important}
+body.history-page .hero-panel .wrap,body.history-page .chapter .wrap{padding-left:190px!important}
+}
 
 </style>
 
@@ -4316,6 +4321,7 @@ document.querySelectorAll(".missions-orbit").forEach(a => a.addEventListener("cl
     hm.classList.add("leaving");
     setTimeout(() => {
       body.classList.remove("history-page", "show-history", "at-end"); hm.hidden = true; hm.classList.remove("leaving");
+      document.querySelectorAll(".side-rail a.history-orbit").forEach(l => l.classList.remove("on")); /* p59b */
       setCue("Faites défiler"); jump(homeY); window.IME_measure && window.IME_measure();
       if (push) try { history.pushState(null, "", location.pathname + location.search); } catch (e) {}
       dispatchEvent(new Event("scroll")); busy = false;
@@ -4326,10 +4332,12 @@ document.querySelectorAll(".missions-orbit").forEach(a => a.addEventListener("cl
     const a = e.target.closest("a"); if (!a) return;
     if (a.matches("a.history-orbit")) { e.preventDefault(); e.stopImmediatePropagation(); enter(true); }
     else if (a.classList.contains("return-home") && a.closest(".hist-mode")) { e.preventDefault(); e.stopImmediatePropagation(); exit(true); }
+    else if (body.classList.contains("history-page") && a.closest(".side-rail") && a.dataset.sec) { e.preventDefault(); e.stopImmediatePropagation(); exit(true); setTimeout(() => a.click(), reduce ? 30 : 430); } /* p59 */
   }, true);
   addEventListener("popstate", () => (location.hash === "#histoire" ? enter(false) : exit(false)));
   addEventListener("scroll", () => {
     if (!body.classList.contains("history-page")) return;
+    document.querySelectorAll(".side-rail a").forEach(l => l.classList.toggle("on", l.classList.contains("history-orbit"))); /* p59 */
     const end = hm.querySelector(".history-ending"); if (!end) return;
     const at = end.getBoundingClientRect().top < innerHeight * .62;
     body.classList.toggle("at-end", at);
@@ -4430,7 +4438,7 @@ window.IME_saveSnap = () => { try { const s = window.IME_SNAP && window.IME_SNAP
     if (h) h.style.visibility = "hidden";
     const onScroll = () => {
       if (!end) return;
-      const at = end.getBoundingClientRect().top < innerHeight * .62;
+      const at = end.getClientRects().length > 0 && end.offsetHeight > 0 && end.getBoundingClientRect().top < innerHeight * .62; /* p59b */
       document.body.classList.toggle("at-end", at);
       if (at && !typed && h) { typed = true; typeIn(h, 45); }
     };

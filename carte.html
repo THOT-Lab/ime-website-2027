@@ -2172,6 +2172,11 @@ body[data-page="adherer"] .join-v3 .steps-after>div{flex:none}
 body[data-page="adherer"] .join-v3 .steps-after div+div::before{left:calc(-1 * (100cqw - 4 * 176px - 6px) / 6 - 23px)!important}
 body[data-page="adherer"] .join-v3 .form-card{margin-top:40px!important;max-width:1080px;box-sizing:border-box}
 }
+/* p59 */
+@media(min-width:901px){
+body.history-page .side-rail{display:flex!important}
+body.history-page .hero-panel .wrap,body.history-page .chapter .wrap{padding-left:190px!important}
+}
 
 </style>
 
@@ -3109,7 +3114,7 @@ window.IME_saveSnap = () => { try { const s = window.IME_SNAP && window.IME_SNAP
     if (h) h.style.visibility = "hidden";
     const onScroll = () => {
       if (!end) return;
-      const at = end.getBoundingClientRect().top < innerHeight * .62;
+      const at = end.getClientRects().length > 0 && end.offsetHeight > 0 && end.getBoundingClientRect().top < innerHeight * .62; /* p59b */
       document.body.classList.toggle("at-end", at);
       if (at && !typed && h) { typed = true; typeIn(h, 45); }
     };
